@@ -11,11 +11,12 @@ class popup {
         this._confirmButton = this._element.querySelector(".popup-delete__confirm");
         this._errorMessage = this._element.querySelector(".popup-delete__error");
         this._pendingDelete = null;
+        this._initialValues = null;
 
         this._inputs.forEach((input) => {
-            input.addEventListener("input", () => this._setCustomValidity(input));
-            this._setCustomValidity(input);
+            input.addEventListener("input", () => this._updateFormValidity());
         });
+        this._updateFormValidity();
 
         if (this._confirmButton && typeof this._handleDelete !== "function") {
             throw new Error("A delete handler is required for the confirmation popup.");
@@ -29,6 +30,7 @@ class popup {
             this._confirmButton.disabled = false;
         }
 
+        this._updateFormValidity();
         this._element.classList.add("popup-open");
         document.body.classList.add("popup-active");
     }
@@ -39,9 +41,26 @@ class popup {
         document.body.classList.remove("popup-active");
     }
 
-    _setCustomValidity(input) {
-        const isBlankRequiredField = input.required && input.value.trim() === "";
-        input.setCustomValidity(isBlankRequiredField ? "Este campo es obligatorio." : "");
+    _updateFormValidity() {
+        if (!this._form) {
+            return;
+        }
+
+        const hasUnchangedValues = this._initialValues
+            && this._inputs.length > 0
+            && Array.from(this._inputs).every((input) => (
+                input.value.trim() === this._initialValues[input.name]
+            ));
+
+        this._inputs.forEach((input, index) => {
+            const isBlankRequiredField = input.required && input.value.trim() === "";
+            const message = isBlankRequiredField
+                ? "Please fill out this field."
+                : hasUnchangedValues && index === 0
+                    ? "Modify at least one field or close it."
+                    : "";
+            input.setCustomValidity(message);
+        });
     }
 
     validateForm() {
@@ -49,7 +68,7 @@ class popup {
             return true;
         }
 
-        this._inputs.forEach((input) => this._setCustomValidity(input));
+        this._updateFormValidity();
 
         if (!this._form.checkValidity()) {
             this._form.reportValidity();

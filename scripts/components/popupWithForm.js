@@ -19,8 +19,11 @@ class popupWithForm extends popup {
     setInputValues(values) {
         this._inputs.forEach((input) => {
             input.value = values[input.name] ?? "";
-            this._setCustomValidity(input);
         });
+        this._initialValues = Object.fromEntries(
+            Array.from(this._inputs, (input) => [input.name, input.value.trim()]),
+        );
+        this._updateFormValidity();
     }
 
     setEventListeners() {

@@ -81,8 +81,7 @@ editPopup.setEventListeners();
 
 infoEdit.addEventListener("click", () => {
     const currentInfo = userProfile.getUserInfo();
-    document.querySelector("#edit__name").value = currentInfo.name;
-    document.querySelector("#edit__description").value = currentInfo.description;
+    popupUser.setInputValues(currentInfo);
     popupUser.open();
 });
 
