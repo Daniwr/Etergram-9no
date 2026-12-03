@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etergram</title>
+    <link rel="stylesheet" href="pages/index.css">
+</head>
+<body>
+    
+    <header>
+
+        <div class="header-left">
+            <img class="header-logo" src="./images/etergram-logo.jpg" alt="Etergram Logo">
+            <h3><a href="#">ETERGRAM</a></h3>
+        </div>
+        
+        <nav class="nav">
+            <ul class="nav-links">
+                <li class="nav-link"><p>Login</p></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="top">
+            <div class="top-container">
+                <div class="top-left">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXHEQdpOSTcD5KVDm2bUKMjvBbOL3BXtatrVTfJh5H0Mmw-6tAXk4EgLw&s=10" alt="Federico Vilar">
+                </div>
+                <div class="top-middle">
+                    <div class="user-info">
+                        <h2 class="user-info__name" id="card__name" >Javier Aguirre</h2>
+                        <p class="user-info__description" id="card__description">Director Tecnico</p>
+                        <button class="user-info-edit top-button">Edit User</button>
+                        <button class="new-user-info top-button">Add Player</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="popup-user" id="popup-user" style="display: none;">
+                <div class="popup-container">
+                    <div class="popup__title">
+                        <h3>Edit user</h3>
+                    </div>
+                    <form action="" class="form" id="form-edit">
+                        <div class="popup-content">
+                            <div class="form-group">
+                                <label class="form-label" for="edit__name">Name</label>
+                                <input type="text" class="form__input" id="edit__name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="edit__description">Position</label>
+                                <input type="text" class="form__input" name="description" id="edit__description" required>
+                            </div>
+                        </div>
+                        <div class="popup-buttons">
+                            <button type="submit" class="form-button popup-saveData">Save</button>
+                            <button type="button" class="popup-close form-button">Close</button>
+                        </div>
+                    </form>
+                </div>
+                
+            </div>
+
+            <div class="popup" id="popup" style="display: none;">
+                <div class="popup__container">
+                    <div class="popup__title"></div>
+                    <button class="popup-close"></button>
+                    <div class="popup__content">
+                        <img src="" alt="" class="popup__image">
+                    </div>
+                </div>
+            </div>
+
+            <div class="popup-card" id="popup-card" style="display: none;">
+                <div class="popup-container">
+                    <div class="popup__title">
+                        <h3>Add Player</h3>
+                    </div>
+                    <form action="" class="form" id="form-player">
+                        <div class="popup-content">
+                            <div class="form-group">
+                                <label class="form-label" for="card__player__name">Name</label>
+                                <input type="text" class="form__input" id="card__player__name" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="card__player__description">Position</label>
+                                <input type="text" class="form__input" name="description" id="card__player__description" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="card__player__img">URL</label>
+                                <input type="url" class="form__input" name="link" id="card__player__img" required>
+                            </div>
+                        </div>
+                        <div class="popup-buttons">
+                            <button type="submit" class="form-button popup-saveData">Save</button>
+                            <button type="button" class="popup-close form-button">Close</button>
+                        </div>
+                    </form>
+                    
+                </div>
+                
+            </div>
+
+            <div class="popup-card" id="popup-edit-card" style="display: none;">
+                <div class="popup-container">
+                    <div class="popup__title">
+                        <h3>Edit Player</h3>
+                    </div>
+                    <form action="" class="form" id="form-edit-card">
+                        <div class="popup-content">
+                            <div class="form-group">
+                                <label class="form-label" for="edit-card__name">Name</label>
+                                <input type="text" class="form__input" id="edit-card__name" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="edit-card__description">Position</label>
+                                <input type="text" class="form__input" name="description" id="edit-card__description" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="edit-card__link">URL</label>
+                                <input type="text" class="form__input" name="link" id="edit-card__link" required>
+                            </div>
+                        </div>
+                        <div class="popup-buttons">
+                            <button type="submit" class="form-button popup-saveData">Save</button>
+                            <button type="button" class="popup-close form-button">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="popup-delete" id="popup-delete" style="display: none;"
+                role="dialog" aria-modal="true" aria-labelledby="popup-delete-title">
+                <div class="popup-container">
+                    <div class="popup__title">
+                        <h3 id="popup-delete-title">Eliminar tarjeta</h3>
+                    </div>
+                    <div class="popup-content">
+                        <p>¿Estás seguro de que quieres eliminar esta tarjeta?</p>
+                        <p class="popup-delete__error" role="alert"></p>
+                    </div>
+                    <div class="popup-buttons">
+                        <button type="button" class="popup-close form-button">Cancelar</button>
+                        <button type="button" class="popup-delete__confirm form-button">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+
+            <h2 class="content-title">Seleccion Nacional Mexicana (Convocados)</h2>
+
+            <div class="card-container">
+
+            </div>
+            
+        </section>
+        
+    </main>
+
+    <footer>
+
+        <div class="footer-content">
+            <p>&copy; 2026 Doustan Mireles. All rights reserved.</p>
+            <ul class="footer-links">
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms of Service</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </div>
+
+    </footer>
+
+    <template id="card__template">
+        <div class="card">
+            <img class="card__image" src="./images/julian-quiñones.jpg" alt="Julian Quiñones">
+            <h2 class="card__name">Julian Quiñones</h2>
+            <p class="card__description">Atacante (EI)</p>
+
+            <div class="card-buttons">
+                <div class="card-action">
+                    <p class="button__like__count">0</p>
+                    <button class="card__button__like" aria-label="Like" title="Like">
+                        <svg class="card-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 10v12H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Z"></path>
+                            <path d="M7 10l4-8a3 3 0 0 1 3 3v5h5a3 3 0 0 1 3 3l-2 8a3 3 0 0 1-3 3H7"></path>
+                        </svg>
+                        Like
+                    </button>
+                </div>
+                <div class="card-action">
+                    <p class="button__dislike__count">0</p>
+                    <button class="card__button__dislike" aria-label="Dislike" title="Dislike">
+                        <svg class="card-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 14V2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3Z"></path>
+                            <path d="m7 14 4 8a3 3 0 0 0 3-3v-5h5a3 3 0 0 0 3-3l-2-8a3 3 0 0 0-3-3H7"></path>
+                        </svg>
+                        Dislike
+                    </button>
+                </div>
+                <button class="card__button__edit" aria-label="Editar" title="Editar">
+                    <svg class="card-button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m16 4 4 4"></path>
+                        <path d="M3 21l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L3 21Z"></path>
+                    </svg>
+                    Editar
+                </button>
+            </div>
+            <div class="delete__card">
+                <button class="card__button__delete" aria-label="Eliminar" title="Eliminar">Eliminar</button>
+                
+            </div>
+        </div>
+    </template>
+
+    <script type="module" src="./scripts/script.js"></script>
+</body>
+</html>

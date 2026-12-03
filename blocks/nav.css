@@ -1,0 +1,39 @@
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    
+}
+
+.nav-link {
+    display: flex;
+    font-size: 14px;
+    cursor: pointer;
+    color: #010101;
+    font-weight: 500;
+    width: 60px;
+    height: 25px;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.1s ease;
+    border: 0.5px solid #000000;
+    border-radius: 4px;
+    background-color: transparent;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    background-color: #3498db;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 10px;
+    }
+    
+    .nav-link {
+        font-size: 12px;
+    }
+}
